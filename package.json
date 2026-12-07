@@ -27,7 +27,7 @@
   },
   "dependencies": {
     "log4js": "^6.9.1",
-    "log_zest": "^5.5.1",
+    "log4js-tagline": "^5.5.1",
     "winston": "3.19.0"
   },
   "bundleDependencies": [],
