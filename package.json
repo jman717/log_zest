@@ -1,5 +1,5 @@
 {
-  "name": "log4orc",
+  "name": "log_zest",
   "version": "0.0.1",
   "description": "Log orchestration. Multiple logging strategies with accompanying appenders seasoned with example code.",
   "keywords": [
