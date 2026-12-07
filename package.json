@@ -1,0 +1,37 @@
+{
+  "name": "log4orc",
+  "version": "0.0.1",
+  "description": "Log orchestration. Multiple logging strategies with accompanying appenders seasoned with example code.",
+  "keywords": [
+    "logging",
+    "log",
+    "log4js",
+    "log4js-tagline",
+    "winston",
+    "appenders"
+  ],
+  "homepage": "https://github.com/jman717/log_zest",
+  "bugs": {
+    "url": "https://github.com/jman717/log_zest/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jman717/log_zest.git"
+  },
+  "license": "ISC",
+  "author": "Jim Manton",
+  "type": "commonjs",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "log4js": "^6.9.1",
+    "log4js-tagline": "^5.5.1",
+    "winston": "3.19.0"
+  },
+  "bundleDependencies": [],
+  "deprecated": false,
+  "email": "jrman@risebroadband.net",
+  "start": "node app.js"
+}
