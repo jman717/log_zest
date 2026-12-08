@@ -1,6 +1,6 @@
 {
   "name": "log_zest",
-  "version": "0.0.6",
+  "version": "0.0.7",
   "description": "Multiple logging strategies with accompanying appenders seasoned with example code.",
   "keywords": [
     "logging",
@@ -23,6 +23,7 @@
   "type": "commonjs",
   "main": "app.js",
   "scripts": {
+    "start": "node app.js",
     "test_basic": "node ./tests/basic"
   },
   "dependencies": {
