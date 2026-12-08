@@ -40,7 +40,9 @@ class Log_Zest {
 }
 
 exports = module.exports = function (params) {
-    console.log(`jrm debug 2 ${params.appender}`)
+    params.appenders.forEach(function (app) {
+        console.log(`jrm debug 2 ${app}`)
+    })
     return new Log_Zest()
 }
 

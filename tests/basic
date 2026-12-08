@@ -1,3 +1,3 @@
 var tst = require("../app.js")
 
-new tst({appender: `goober`})
+new tst({appenders: [`console`,`log4js-tagline`]})

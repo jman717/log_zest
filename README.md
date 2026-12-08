@@ -9,7 +9,7 @@
 
 ---------
 This site is under construction.
-
+---------
 log_zest is multiple logging strategies with accompanying appenders seasoned with example code..
 ---------
 General Setup Tests. 
