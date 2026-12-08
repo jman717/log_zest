@@ -18,6 +18,7 @@ class Log_Zest {
         try {
             owner = t
             parent = t
+            t.appenders_dir = './lib/appenders/'
         } catch (e) {
             e.message = "log_zest app.js init error: " + e.message
             throw (e)
@@ -28,10 +29,10 @@ class Log_Zest {
         var t = owner
         try {
             var a = t.appenders_dir + name + '.js'
-            console.log('tagline appender file loading=' + a.green)
+            console.log('log_zest appender file loading=' + a.green)
             return require(a)
         } catch (e) {
-            e.message = "log4js-tagline app.js appender error: " + e.message
+            e.message = "log_zest app.js appender error: " + e.message
             console.log(e.message)
             throw (e)
         }
