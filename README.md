@@ -15,6 +15,7 @@ log_zest is multiple logging strategies with accompanying appenders seasoned wit
 General Setup Tests. 
 ---------
 All tests 
+---------
 ```
 npm run test_basic
 ```
