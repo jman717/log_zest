@@ -1,6 +1,6 @@
 {
   "name": "log_zest",
-  "version": "0.0.12",
+  "version": "0.0.13",
   "description": "Multiple logging strategies with accompanying appenders seasoned with example code.",
   "keywords": [
     "logging",
