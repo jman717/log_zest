@@ -1,3 +1,6 @@
 var tst = require("../app.js")
 
-new tst({appenders: [`console`]})
+new tst({
+    appenders: [{ app: `console`, params: [`to_screen`] },
+    { app: 'file', name: 'z_log.errors', params: [`overwrite`, `errors_only`] }]
+})

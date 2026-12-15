@@ -8,6 +8,8 @@
     "log4js",
     "log4js-tagline",
     "log_zest",
+    "console",
+    "file",
     "winston",
     "appenders"
   ],
@@ -28,11 +30,12 @@
     "test_basic": "node ./tests/basic"
   },
   "dependencies": {
+    "colorize": "^0.1.0",
     "log4js": "^6.9.1",
     "log4js-tagline": "^5.5.2",
-    "winston": "3.19.0"
+    "winston": "3.19.0",
+    "write": "^2.0.0"
   },
-  
   "bundleDependencies": [],
   "deprecated": false,
   "email": "jrman@risebroadband.net",

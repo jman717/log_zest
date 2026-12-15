@@ -5,86 +5,154 @@
 * @since 2026-12-08
 */
 
-//var zest_log = console.log
-
 var colors = require('colors')
 
 const colorize = (...args) => ({
-	black: `\x1b[30m${args.join(" ")}\x1b[0m`,
-	red: `\x1b[31m${args.join(" ")}\x1b[0m`,
-	green: `\x1b[32m${args.join(" ")}\x1b[0m`,
-	yellow: `\x1b[33m${args.join(" ")}\x1b[0m`,
-	blue: `\x1b[34m${args.join(" ")}\x1b[0m`,
-	magenta: `\x1b[35m${args.join(" ")}\x1b[0m`,
-	cyan: `\x1b[36m${args.join(" ")}\x1b[0m`,
-	white: `\x1b[37m${args.join(" ")}\x1b[0m`,
-	bgBlack: `\x1b[40m${args.join(" ")}\x1b[0m`,
-	bgRed: `\x1b[41m${args.join(" ")}\x1b[0m`,
-	bgGreen: `\x1b[42m${args.join(" ")}\x1b[0m`,
-	bgYellow: `\x1b[43m${args.join(" ")}\x1b[0m`,
-	bgBlue: `\x1b[44m${args.join(" ")}\x1b[0m`,
-	bgMagenta: `\x1b[45m${args.join(" ")}\x1b[0m`,
-	bgCyan: `\x1b[46m${args.join(" ")}\x1b[0m`,
-	bgWhite: `\x1b[47m${args.join(" ")}\x1b[0m`
+    black: `\x1b[30m${args.join(" ")}\x1b[0m`,
+    red: `\x1b[31m${args.join(" ")}\x1b[0m`,
+    green: `\x1b[32m${args.join(" ")}\x1b[0m`,
+    yellow: `\x1b[33m${args.join(" ")}\x1b[0m`,
+    blue: `\x1b[34m${args.join(" ")}\x1b[0m`,
+    magenta: `\x1b[35m${args.join(" ")}\x1b[0m`,
+    cyan: `\x1b[36m${args.join(" ")}\x1b[0m`,
+    white: `\x1b[37m${args.join(" ")}\x1b[0m`,
+    bgBlack: `\x1b[40m${args.join(" ")}\x1b[0m`,
+    bgRed: `\x1b[41m${args.join(" ")}\x1b[0m`,
+    bgGreen: `\x1b[42m${args.join(" ")}\x1b[0m`,
+    bgYellow: `\x1b[43m${args.join(" ")}\x1b[0m`,
+    bgBlue: `\x1b[44m${args.join(" ")}\x1b[0m`,
+    bgMagenta: `\x1b[45m${args.join(" ")}\x1b[0m`,
+    bgCyan: `\x1b[46m${args.join(" ")}\x1b[0m`,
+    bgWhite: `\x1b[47m${args.join(" ")}\x1b[0m`
 })
 
-var zest_log = (function () {
-	console.log(`jrm debug 999.01`)
-	return {
-		log: function () {
-			var args = Array.prototype.slice.call(arguments);
-			console.log.apply(console, args);
-		},
-		warn: function () {
-			var args = Array.prototype.slice.call(arguments);
-			console.warn.apply(console, args);
-		},
-		error: function () {
-			var args = Array.prototype.slice.call(arguments);
-			console.error.apply(console, args);
-		}
-	}
-}())
+// var z_log = (function () {
+// 	console.log(`jrm debug 999.01`)
+// 	return {
+// 		log: function () {
+// 			var args = Array.prototype.slice.call(arguments);
+// 			console.log.apply(console, args);
+// 		},
+// 		warn: function () {
+// 			var args = Array.prototype.slice.call(arguments);
+// 			console.warn.apply(console, args);
+// 		},
+// 		error: function () {
+// 			var args = Array.prototype.slice.call(arguments);
+// 			console.error.apply(console, args);
+// 		}
+// 	}
+// }())
 
-zest_log.error = function () {
-	var args = Array.prototype.slice.call(arguments);
-	//console.log(colorize(msg_obj.msg).red)
+// z_log.error = function () {
+// 	var args = Array.prototype.slice.call(arguments);
+// 	//console.log(colorize(msg_obj.msg).red)
 
-	//console.log(`jrm debug args ${typeof args}`)
-    console.log(colorize(`jrm debug 2323.00`).red)
-	//console.error.apply(console, args);
-}
+// 	//console.log(`jrm debug args ${typeof args}`)
+//     console.log(colorize(`jrm debug 2323.00`).red)
+// 	//console.error.apply(console, args);
+// }
 
+// var name = "Alex";
+// var arr = [1, 2, 3];
+// var obj = { a: 1, b: 2, c: 3 };
+// var hello = function (msg) { alert(msg); };
+// z_log("Name: ", name);
+// //z_log("Window Debug: ", window);
+// z_log.error("Some error happened");
+// z_log.warn("Ahh... Warning", arr, obj);
+// z_log("more parameters: ", arr, obj, hello);
 
-var name = "Alex";
-var arr = [1, 2, 3];
-var obj = { a: 1, b: 2, c: 3 };
-var hello = function (msg) { alert(msg); };
-zest_log.log("Name: ", name);
-//zest_log.log("Window Debug: ", window);
-zest_log.error("Some error happened");
-zest_log.warn("Ahh... Warning", arr, obj);
-zest_log.log("more parameters: ", arr, obj, hello);
+// const originalLog = console.log;
+// const z_log = console.log;
+// const z_log.error = console.error;
+// console.log = function(...args) {
+//   // Example: send logs to a server
+//   //fetch('/log', { method: 'POST', body: JSON.stringify(args) });
+//   originalLog.apply(console, args); // optional: still log to console
+// }
+// console.error = function(...args) {
+//   // Example: send logs to a server
+//   //fetch('/log', { method: 'POST', body: JSON.stringify(args) });
+//   originalLog.error.apply(console, args); // optional: still log to console
+// }
 
-
-class Log_Messages {
+class tst_log {
     constructor() {
         var t = this
-        t.get = t.get.bind(t)
-        t.add = t.add.bind(t)
+        t.log = t.log.bind(t)
+    }
 
+    log(str) {
+        var t = this
         try {
-            t.messages_array = []
+            console.log(`jrm debug 9876 ${str}`)
         } catch (e) {
-            e.message = `log_zest Log_Messages constructor error: ${e.message}`
+            console.log(`jrm debug 1212.10`)
+        }
+    }
+}
+
+var xxx = new tst_log()
+global.z_log = xxx
+
+// const originalLog = console.log
+// const originalLog_error = console.error
+// const z_log = function (...args) {
+//     //console.log(args)
+//     originalLog.apply(console, args)
+//     // Example: send logs to a server
+//     //fetch('/log', { method: 'POST', body: JSON.stringify(args) });
+//     //   originalLog.apply(console, args); // optional: still log to console
+// }
+// z_log.error = function (...args) {
+//     //console.log(args)
+//     originalLog_error.apply(console, args)
+//     // Example: send logs to a server
+//     //fetch('/log', { method: 'POST', body: JSON.stringify(args) });
+//     //   originalLog.apply(console, args); // optional: still log to console
+// }
+
+class Log_Messages {
+    constructor(parent) {
+        var t = this
+        t.appenders_obj = parent
+        t.appenders_array = null
+        // t.get = t.get.bind(t)
+        t.log = t.log.bind(t)
+    }
+
+    log(obj) {
+        var t = this
+        try {
+            if (t.appenders_array === null)
+                t.appenders_array = t.appenders_obj.get_appenders_array()
+            console.log(`jrm debug 224.02 ${JSON.stringify(obj)} ${obj.length} ${t.appenders_array.length}`)
+            t.appenders_array.forEach(function (an_appender) {
+                try {
+                    console.log(`jrm debug 224.03 ${typeof an_appender}`)
+                    an_appender.handle_messages(obj)
+                    // app.handle_messages()    jrm debug
+                    // throw (e.smessage)
+                } catch (e) {
+                    e.message = `log_zest Log_Messages log error: ${e.message}`
+                    console.log(`jrm debug 224.05 ${e.message}`)
+                    //throw (e)
+                }
+            })
+            return t
+        } catch (e) {
+            e.message = `log_zest Log_Messages log error: ${e.message}`
+            console.log(`jrm debug 224.05`)
             throw (e)
         }
     }
 
-    add(str) {
+    add(obj) {
         var t = this
         try {
-            t.messages_array.push(str)
+            console.log(`jrm debug 77.01 ${obj}`)
+            // t.messages_array.push(obj)
 
             return t
         } catch (e) {
@@ -93,24 +161,35 @@ class Log_Messages {
         }
     }
 
-    get() {
-        return this.messages_array
-    }
+    // get() {
+    //     return this.messages_array
+    // }
 }
 
 class Log_Appenders {
-    constructor() {
+    constructor(parent) {
         var t = this
         try {
-            t.messages_obj = new Log_Messages()
+            t.parent = parent
+            t.messages_obj = new Log_Messages(t)
             t.appenders_array = []
             t.appenders_dir = './lib/appenders/'
-            t.setup = t.setup.bind()
+            t.set = t.set.bind(t)
+            t.get_message_obj = t.get_message_obj.bind(t)
+            t.get_appenders_array = t.get_appenders_array.bind(t)
             return t
         } catch (e) {
             e.message = `log_zest Log_Messages constructor error: ${e.message}`
             throw (e)
         }
+    }
+
+    get_appenders_array() {
+        return this.appenders_array
+    }
+
+    get_message_obj() {
+        return this.messages_obj
     }
 
     setup() {
@@ -134,46 +213,53 @@ class Log_Appenders {
         }
     }
 
-    push_messages() {
-        var t = this
-        try {
-            console.log(`jrm debug 777.01`)
-            t.appenders_array.forEach(function (app) {
-                try {
-                    console.log(`jrm debug 777.02`)
-                    app.handle_messages()
-                } catch (e) {
-                    throw (e.message)
-                }
-            })
-            return t
-        } catch (e) {
-            e.message = `log_zest Log_Appenders push_messages error: ${e.message}`
-            throw (e)
-        }
-    }
+    // push_messages() {
+    //     var t = this
+    //     try {
+    //         //console.log(`jrm debug 777.01`)
+    //         // t.appenders_array.forEach(function (app) {
+    //         //     try {
+    //         //         console.log(`jrm debug 777.02`)
+    //         //         app.handle_messages()
+    //         //     } catch (e) {
+    //         //         throw (e.message)
+    //         //     }
+    //         // })
+    //         return t
+    //     } catch (e) {
+    //         e.message = `log_zest Log_Appenders push_messages error: ${e.message}`
+    //         throw (e)
+    //     }
+    // }
 
     get_message_obj() {
         return this.messages_obj
     }
 
     set(params) {
-        var t = this, z
-        params.appenders.forEach(function (app) {
-            try {
-                var a = t.appenders_dir + app + '.js'
-                z = new (require(a))
-                z.appenders_obj = t
-                // z.messages_obj(t)   jrm debug
-                z.ping()
-                if (app.toLowerCase() === `console`) cnt++
-                t.appenders_array.push(z)
-            } catch (e) {
-                e.message = `log_zest app.js set_appenders error: ${e.message}`
-                zest_log.error(`jrm debug e100 = ${e.message}`)
-                throw (e)
-            }
-        })
+        var t = this, z, cnt = 0
+        try {
+            params.appenders.forEach(function (obj) {
+                try {
+                    var a = `${t.appenders_dir}${obj.app}.js`
+                    z = new (require(a))
+                    z.set_appenders_obj(t)
+                    t.appenders_array.push(z)
+                    z.ping()
+                    cnt++
+                    console.log(`jrm debug 224.00 ${t.appenders_array.length}`)
+                } catch (e) {
+                    e.message = `log_zest app.js set error: ${e.message}`
+                    //console.log(e.message)
+                    throw e
+                }
+            })
+            if (cnt === 0) throw new Error(`Must have at least one appender to run.`)
+        } catch (e) {
+            e.message = `log_zest app.js set error 2: ${e.message}`
+            console.log(e.message)
+        }
+
     }
 }
 
@@ -181,31 +267,26 @@ class Log_Zest {
     constructor(params) {
         var t = this
         try {
-            t.appenders = new Log_Appenders()
+            t.appenders = new Log_Appenders(t)
             t.messages_obj = t.appenders.messages_obj
             t.setup = t.setup.bind(t)
             t.setup(params)
         } catch (e) {
             e.message = `log_zest app.js init error: ${e.message}`
-            throw (e)
+            console.log(e.message)
+            //z_log(e)
+            //throw (e)
         }
     }
 
     setup(params) {
         var t = this
         try {
-            zest_log.log(`jrm debug 444.01`)
-            t.messages_obj.add({ msg: `jrm debug add ${typeof t.messages_obj}`, type: `error` })
-            t.messages_obj.add({ msg: `jrm debug 1000`, type: `info` })
-            zest_log.log(`jrm debug 444.02`)
             t.appenders.set(params)
-            zest_log.log(`jrm debug 444.03`)
-            t.appenders.push_messages()
-            zest_log.log(`jrm debug 444.04`)
             return t
         } catch (e) {
             //console.log(`jrm debug e001 = ${e.message}`)
-            zest_log.error(`jrm debug e = ${e.message}`)
+            z_log.error(`jrm debug e = ${e.message}`)
             //t.messages_obj.add({ msg: `log_zest app.js setup error: ${e.message}`, type: `error` })
         }
     }
