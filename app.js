@@ -5,26 +5,26 @@
 * @since 2026-12-08
 */
 
-var colors = require('colors')
+// var colors = require('colors')
 
-const colorize = (...args) => ({
-    black: `\x1b[30m${args.join(" ")}\x1b[0m`,
-    red: `\x1b[31m${args.join(" ")}\x1b[0m`,
-    green: `\x1b[32m${args.join(" ")}\x1b[0m`,
-    yellow: `\x1b[33m${args.join(" ")}\x1b[0m`,
-    blue: `\x1b[34m${args.join(" ")}\x1b[0m`,
-    magenta: `\x1b[35m${args.join(" ")}\x1b[0m`,
-    cyan: `\x1b[36m${args.join(" ")}\x1b[0m`,
-    white: `\x1b[37m${args.join(" ")}\x1b[0m`,
-    bgBlack: `\x1b[40m${args.join(" ")}\x1b[0m`,
-    bgRed: `\x1b[41m${args.join(" ")}\x1b[0m`,
-    bgGreen: `\x1b[42m${args.join(" ")}\x1b[0m`,
-    bgYellow: `\x1b[43m${args.join(" ")}\x1b[0m`,
-    bgBlue: `\x1b[44m${args.join(" ")}\x1b[0m`,
-    bgMagenta: `\x1b[45m${args.join(" ")}\x1b[0m`,
-    bgCyan: `\x1b[46m${args.join(" ")}\x1b[0m`,
-    bgWhite: `\x1b[47m${args.join(" ")}\x1b[0m`
-})
+// const colorize = (...args) => ({
+//     black: `\x1b[30m${args.join(" ")}\x1b[0m`,
+//     red: `\x1b[31m${args.join(" ")}\x1b[0m`,
+//     green: `\x1b[32m${args.join(" ")}\x1b[0m`,
+//     yellow: `\x1b[33m${args.join(" ")}\x1b[0m`,
+//     blue: `\x1b[34m${args.join(" ")}\x1b[0m`,
+//     magenta: `\x1b[35m${args.join(" ")}\x1b[0m`,
+//     cyan: `\x1b[36m${args.join(" ")}\x1b[0m`,
+//     white: `\x1b[37m${args.join(" ")}\x1b[0m`,
+//     bgBlack: `\x1b[40m${args.join(" ")}\x1b[0m`,
+//     bgRed: `\x1b[41m${args.join(" ")}\x1b[0m`,
+//     bgGreen: `\x1b[42m${args.join(" ")}\x1b[0m`,
+//     bgYellow: `\x1b[43m${args.join(" ")}\x1b[0m`,
+//     bgBlue: `\x1b[44m${args.join(" ")}\x1b[0m`,
+//     bgMagenta: `\x1b[45m${args.join(" ")}\x1b[0m`,
+//     bgCyan: `\x1b[46m${args.join(" ")}\x1b[0m`,
+//     bgWhite: `\x1b[47m${args.join(" ")}\x1b[0m`
+// })
 
 // var z_log = (function () {
 // 	console.log(`jrm debug 999.01`)
@@ -127,23 +127,18 @@ class Log_Messages {
         try {
             if (t.appenders_array === null)
                 t.appenders_array = t.appenders_obj.get_appenders_array()
-            console.log(`jrm debug 224.02 ${JSON.stringify(obj)} ${obj.length} ${t.appenders_array.length}`)
             t.appenders_array.forEach(function (an_appender) {
                 try {
-                    console.log(`jrm debug 224.03 ${typeof an_appender}`)
                     an_appender.handle_messages(obj)
-                    // app.handle_messages()    jrm debug
-                    // throw (e.smessage)
                 } catch (e) {
                     e.message = `log_zest Log_Messages log error: ${e.message}`
-                    console.log(`jrm debug 224.05 ${e.message}`)
+                    console.log(e.message)
                     //throw (e)
                 }
             })
             return t
         } catch (e) {
             e.message = `log_zest Log_Messages log error: ${e.message}`
-            console.log(`jrm debug 224.05`)
             throw (e)
         }
     }
@@ -247,7 +242,6 @@ class Log_Appenders {
                     t.appenders_array.push(z)
                     z.ping()
                     cnt++
-                    console.log(`jrm debug 224.00 ${t.appenders_array.length}`)
                 } catch (e) {
                     e.message = `log_zest app.js set error: ${e.message}`
                     //console.log(e.message)
