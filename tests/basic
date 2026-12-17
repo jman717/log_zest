@@ -1,6 +1,91 @@
-var tst = require("../app.js")
+/*
+* @author Jim Manton: jrman@risebroadband.net
+* @since 2026-12-08
+*/
 
-new tst({
-    appenders: [{ app: `console`, params: [`to_screen`] },
-    { app: 'file', name: 'z_log.errors', params: [`overwrite`, `errors_only`] }]
-})
+// var tst = require("../app.js")
+
+// new tst({
+//     appenders: [{ app: `console`, params: [`to_screen`] },
+//     { app: 'file', name: 'z_log.errors', params: [`overwrite`, `errors_only`] }]
+// })
+
+
+//var z_queue = require("./z_queue")  jrm debug
+
+const z_base = require('./z_base')
+
+var tst1 = class test1 {
+  constructor(props) {
+    let t = this, fname = "test_all.test1.constructor"
+    t.log = props.log
+    t.id = props.id
+
+    t.process = t.process.bind(t)
+  }
+
+  process(callback) {
+    let t = this, fname = "test_all.test1.process"
+    t.log({ msg: `This object (${fname}) is id (${t.id}). Do stuff here`.bgGreen, type: "info" })
+    callback({ success: { msg: `processing all test1` } })
+  }
+}
+
+var tst2 = class test2 {
+  constructor(props) {
+    let t = this, fname = "test_all.test2.constructor"
+    t.log = props.log
+    t.id = props.id
+
+    t.process = t.process.bind(t)
+  }
+
+  process(callback) {
+    let t = this, fname = "test_all.test2.process"
+    t.log({ msg: `This object (${fname}) is id (${t.id}). Do stuff here`.bgGreen, type: "info" })
+    setTimeout(() => {
+      callback({ success: { msg: `processing all test2` } })
+    }, 4000)
+  }
+}
+
+console.log(`jrm debug 100.03`)
+
+var z_basic = class basic extends z_base {
+  constructor() {
+    super()
+    var t = this
+    //var zObj = new z_queue()    jrm debug
+    //var testx = t.log
+    t.init().process({
+      appender: "all",
+      //   xlog: { appender: "log4js-tagline", logger: t.logger },
+      //   exclude_logMsg: ["debug"],   /* example ["debug", "info"] */
+      //   process_objects: [tst1, tst2]
+    }).then((success) => {
+      console.log(`jrm debug 222 success ${JSON.stringify(success)}`)
+      success.log({ msg: `test success: {msg: "basic objects processed with no errors"}`, type: "success" })
+    }).catch((error) => {
+      console.log(`jrm debug 223 fail ${JSON.stringify(error)}`)
+      error.log({ msg: `test success: {msg: "basic objects processed with errors"}`, type: "erorr" })
+    }).finally(() => {
+      console.log(`jrm debug 224 final`)
+    })
+
+    console.log(`jrm debug 222.01`)
+    //t.log({ msg: `test error: {msg: "basic objects processed with errors"}`, type: "erorr" })
+  }
+  //   }, (error) => {
+  //     if (typeof error == "string") {
+  //       t.log({ msg: `error: ${error}`, type: "error" })
+  //     } else {
+  //       let add_s = (error.error_count > 1) ? 's' : ''
+  //       t.log({ msg: `${error.error_count} error${add_s} detected`, type: "error" })
+  //     }
+  //     var err = new Error('promise failed')
+  //     t.log({ msg: err.message, 'stack': err.stack, 'type': "error" })
+  //   })
+  // }
+}
+
+var tst = new z_basic()

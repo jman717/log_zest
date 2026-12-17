@@ -1,16 +1,15 @@
 {
   "name": "log_zest",
-  "version": "0.0.18",
+  "version": "0.0.19",
   "description": "Multiple logging strategies with accompanying appenders seasoned with example code.",
   "keywords": [
     "logging",
     "log",
-    "log4js",
     "log4js-tagline",
     "log_zest",
     "console",
+    "promise",
     "file",
-    "winston",
     "appenders"
   ],
   "homepage": "https://github.com/jman717/log_zest",
@@ -33,7 +32,6 @@
     "colorize": "^0.1.0",
     "log4js": "^6.9.1",
     "log4js-tagline": "^5.5.2",
-    "winston": "3.19.0",
     "write": "^2.0.0"
   },
   "bundleDependencies": [],
