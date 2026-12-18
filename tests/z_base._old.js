@@ -16,6 +16,7 @@ module.exports = class z_base {
     t.init = t.init.bind(t)
     t.process = t.process.bind(t)
     t.log = t.log.bind(t)
+    t.callback = t.callback.bind(t)
   }
 
   init() {
@@ -24,15 +25,14 @@ module.exports = class z_base {
       t.promise = new Promise((resolve, reject) => {
         t.resolve = resolve
         t.reject = reject
-        console.log(`jrm debug 55 make everything console and override`)
         //t.log = t.log     jrm debug work here
-        const success = true;
+        // const success = false;     jrm debug
 
-        if (success) {
-          resolve({ msg: "Operation completed", log: t.log });
-        } else {
-          reject({ msg: "Operation failed", log: t.log });
-        }
+        // if (success) {
+        //   resolve({ msg: "Operation completed", callback: t.callback });
+        // } else {
+        //   reject({ msg: "Operation failed", callback: t.callback });
+        // }
       })
       return t
     } catch (e) {
@@ -42,11 +42,17 @@ module.exports = class z_base {
     }
   }
 
-  process(props = {}) {
-    let t = this, fname = `app.process`, xlog
+  callback() {
+    console.log(`jrm debug 112.00 callback`)
+  }
 
-    if (typeof props.appender == 'undefined')
-      t.reject('base_queue no props.appender')
+  process(props = {}) {
+    let t = this, fname = `z_base.process`, xlog
+
+    if (typeof props.name == 'undefined') {
+      console.log(`jrm debug 444.00`)
+      t.reject('z_base no props.name')
+    }
     if (typeof props.process_objects == 'undefined')
       t.reject(`props.process_objects not defined`)
 
@@ -80,9 +86,10 @@ module.exports = class z_base {
   log(props = { msg: '', stack: '', type: '' }) {
     let t = this, fname = "z_base.log"
     try {
-      console.log(`jrm debug 333.01`)
+      console.log(`jrm debug 333.01 msg: ${props.msg} ${props.type}`)
     } catch (e) {
       e.message = `${fname} error: ${e.message})`
+      console.log(`jrm debug 7889 error: ${e.message}`)
       //t.reject(e.message)     jrm debug
     }
   }
