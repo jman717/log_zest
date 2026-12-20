@@ -101,6 +101,7 @@ class Log_Appenders {
             t.get_message_obj = t.get_message_obj.bind(t)
             t.get_appenders_array = t.get_appenders_array.bind(t)
             t.main_init = t.main_init.bind(t)
+            t.set_objects = t.set_objects.bind(t)
             return t
         } catch (e) {
             console.log(`${fname} error: ${e.message}`)
@@ -138,10 +139,43 @@ class Log_Appenders {
             t.promise = new Promise((resolve, reject) => {
                 t.resolve = resolve
                 t.reject = reject
+            }).then((success) => {
+                //success.callback()
+                //console.log(`jrm debug 222 success ${JSON.stringify(success)}`)
+                t.zest.log([{ msg: `${success}`, type: 'info', fname: fname }])
+                //success.log({ msg: `test success: {msg: "basic objects processed with no errors"}`, type: "success" })
+            }).catch((error) => {
+                //error.callback()
+                t.zest.log([{ msg: `${error}`, type: 'error', fname: fname }])
+            }).finally(() => {
+                //      t.finally_callback()
+                console.log(`jrm debug jrm debug 6754 t.log finally`)
+                t.zest.log([{ msg: 'jrm debug 6754 t.log catch', type: 'error', fname: fname }])
+                //console.log(`jrm debug 224 final`)
             })
             return t
         } catch (e) {
-            console.log(`${fname} error: ${e.message}`)
+            t.zest.log({ msg: `${e.message}`, type: 'error', fname: fname })
+        }
+    }
+
+    set_objects(params = { main: {} }) {
+        var t = this, z, cnt = 0, fname = `Log_Appenders.set_objects`, obj_run
+        try {
+            t.zest.log([{ msg: `jrm debug 111.01`, type: "info", color: `bgMagenta`, fname: fname }])
+
+            if (params.main.process_objects.length > 0) {
+                params.main.process_objects.forEach(function (obj) {
+                    var obj_run = new obj(t)
+                    obj_run.process(function (props) {
+                        t.zest.log([{ msg: `success msg: ${props.success.msg}`, type: "info", color: `bgMagenta`, fname: fname }])
+                        t.resolve(`goober doober`)
+                        //console.log(`${fname} doing the process thing success message: ${props.success.msg}`)
+                    })
+                })
+            }
+        } catch (e) {
+            t.zest.log([{ msg: `${e.message}`, type: "error", fname: fname }])
         }
     }
 
@@ -188,6 +222,7 @@ class Log_Zest {
         var t = this, fname = `Log_Zest.setup`
         try {
             t.appenders.set(params)
+            t.appenders.set_objects(params)
             return t
         } catch (e) {
             console.log(`${fname} error2: ${e.message}`)
