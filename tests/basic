@@ -21,7 +21,10 @@ var tst1 = class test1 {
   process(callback) {
     let t = this, fname = "basic.test1.process"
     t.zest_log([{ msg: `This object (${fname}) is id (${t.id}). Do stuff here`.bgGreen, type: "info" }])
-    callback({ success: { msg: `processing all test1` } })
+    //callback({ success: { msg: `processing all test1` } })
+    setTimeout(() => {
+      callback({ success: { msg: `processing all test1` } })
+    }, 4000)
   }
 }
 
@@ -37,9 +40,11 @@ var tst2 = class test2 {
   process(callback) {
     let t = this, fname = "basic.test2.process"
     t.zest_log([{ msg: `This object (${fname}) is id (${t.id}). Do stuff here`.bgGreen, type: "info" }])
-    setTimeout(() => {
-      callback({ success: { msg: `processing all test2` } })
-    }, 4000)
+    callback({ success: { msg: `processing all test2` } })
+    // setTimeout(() => {
+    //   callback({ success: { msg: `processing all test2` } })
+    //   //callback({ error: { msg: `processing all test2` } })
+    // }, 2000)
   }
 }
 
@@ -47,6 +52,7 @@ var z_log = new z_log_main({
   main: {
     include_fname: true,
     include_timestamp: true,
+    async_run_objects: true,
     process_objects: [tst1, tst2]
   },
   appenders: [{ app: `console` },

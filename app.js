@@ -13,6 +13,7 @@ class Log_Messages {
             t.appenders_array = null
             t.add_fname = false
             t.add_timestamp = false
+            t.async_run_objects = false
             t.log = t.log.bind(t)
             t.set_up = t.set_up.bind(t)
         } catch (e) {
@@ -28,6 +29,8 @@ class Log_Messages {
                     t.add_fname = true
             if (typeof params.main.include_timestamp != undefined)
                 t.add_timestamp = params.main.include_timestamp
+            if (typeof params.main.async_run_objects != undefined)
+                t.async_run_objects = params.main.async_run_objects
         } catch (e) {
             console.log(`${fname} error: ${e.message}`)
         }
@@ -97,11 +100,12 @@ class Log_Appenders {
             t.zest = new Log_Messages(t)
             t.appenders_array = []
             t.appenders_dir = './lib/appenders/'
+            t.run_dups = []
             t.set = t.set.bind(t)
             t.get_message_obj = t.get_message_obj.bind(t)
             t.get_appenders_array = t.get_appenders_array.bind(t)
             t.main_init = t.main_init.bind(t)
-            t.set_objects = t.set_objects.bind(t)
+            t.run_objects = t.run_objects.bind(t)
             return t
         } catch (e) {
             console.log(`${fname} error: ${e.message}`)
@@ -140,18 +144,11 @@ class Log_Appenders {
                 t.resolve = resolve
                 t.reject = reject
             }).then((success) => {
-                //success.callback()
-                //console.log(`jrm debug 222 success ${JSON.stringify(success)}`)
-                t.zest.log([{ msg: `${success}`, type: 'info', fname: fname }])
-                //success.log({ msg: `test success: {msg: "basic objects processed with no errors"}`, type: "success" })
+                t.zest.log([{ msg: `success main msg`, type: 'info', fname: fname }])
             }).catch((error) => {
-                //error.callback()
-                t.zest.log([{ msg: `${error}`, type: 'error', fname: fname }])
+                t.zest.log([{ msg: `error main msg`, type: 'error', fname: fname }])
             }).finally(() => {
-                //      t.finally_callback()
-                console.log(`jrm debug jrm debug 6754 t.log finally`)
-                t.zest.log([{ msg: 'jrm debug 6754 t.log catch', type: 'error', fname: fname }])
-                //console.log(`jrm debug 224 final`)
+                t.zest.log([{ msg: 'finally main complete', type: 'info', fname: fname }])
             })
             return t
         } catch (e) {
@@ -159,20 +156,88 @@ class Log_Appenders {
         }
     }
 
-    set_objects(params = { main: {} }) {
-        var t = this, z, cnt = 0, fname = `Log_Appenders.set_objects`, obj_run
+    run_objects(params = { main: {} }) {
+        var t = this, z, cnt = 0, fname = `Log_Appenders.run_objects`, obj_run
         try {
-            t.zest.log([{ msg: `jrm debug 111.01`, type: "info", color: `bgMagenta`, fname: fname }])
+            if (typeof params.main.process_objects != undefined && params.main.process_objects.length > 0) {
+                try {
+                    params.main.process_objects.forEach(function (obj) {
+                        obj_run = new obj(t)
+                        obj_run.process(function (props) {
+                            try {
+                                if (typeof props.success.msg == `string`) {
+                                    t.zest.log([{ msg: `success msg`, type: "info", fname: fname }])
+                                    t.resolve(`success msg`)
+                                }
+                            } catch (e) {
+                                try {
+                                    if (typeof props.error.msg == `string`) {
+                                        t.zest.log([{ msg: `error msg`, type: "error", fname: fname }])
+                                        t.reject(`error msg`)
+                                    }
 
-            if (params.main.process_objects.length > 0) {
-                params.main.process_objects.forEach(function (obj) {
-                    var obj_run = new obj(t)
-                    obj_run.process(function (props) {
-                        t.zest.log([{ msg: `success msg: ${props.success.msg}`, type: "info", color: `bgMagenta`, fname: fname }])
-                        t.resolve(`goober doober`)
-                        //console.log(`${fname} doing the process thing success message: ${props.success.msg}`)
+                                } catch (e) {
+                                    t.zest.log([{ msg: `no response from promise`, type: "error", fname: fname }])
+                                    //throw e
+                                }
+                            }
+                        })
                     })
-                })
+                } catch (e) {
+                    t.zest.log([{ msg: `${e.message}`, type: "error", fname: fname }])
+                }
+            }
+
+        } catch (e) {
+            t.zest.log([{ msg: `${e.message}`, type: "error", fname: fname }])
+        }
+    }
+
+    run_async_objects(params = { main: {} }) {
+        var t = this, z, fname = `Log_Appenders.run_async_objects`, a_promise,
+            a_resolve, a_reject, first, obj_run
+        try {
+            if (t.run_dups.length > 0) {
+                if (typeof params.main.process_objects != undefined && params.main.process_objects.length > 0) {
+                    try {
+                        a_promise = new Promise((resolve, reject) => {
+                            a_resolve = resolve
+                            a_reject = reject
+                        }).then((success) => {
+                            t.zest.log([{ msg: `${success}`, type: 'info', fname: fname }])
+                            t.run_async_objects(params)
+                        }).catch((error) => {
+                            t.zest.log([{ msg: `${error}`, type: 'error', fname: fname }])
+                        }).finally(() => {
+                            t.zest.log([{ msg: 'finally async complete', type: 'info', fname: fname }])
+                        })
+                        first = t.run_dups.shift()
+                        obj_run = new first(t)
+                        obj_run.process(function (props) {
+                            try {
+                                if (typeof props.success.msg == `string`) {
+                                    t.zest.log([{ msg: `success async msg`, type: "info", fname: fname }])
+                                    a_resolve(`success`)
+                                }
+                            } catch (e) {
+                                try {
+                                    if (typeof props.error.msg == `string`) {
+                                        t.zest.log([{ msg: `error async msg`, type: "error", fname: fname }])
+                                        a_reject(`error`)
+                                    }
+
+                                } catch (e) {
+                                    t.zest.log([{ msg: `no response from promise`, type: "error", fname: fname }])
+                                    //throw e
+                                }
+                            }
+                        })
+                    } catch (e) {
+                        t.zest.log([{ msg: `${e.message}`, type: "error", fname: fname }])
+                    }
+                }
+            } else {
+                t.resolve({ success: { msg: `processing all async objects` } })
             }
         } catch (e) {
             t.zest.log([{ msg: `${e.message}`, type: "error", fname: fname }])
@@ -198,12 +263,14 @@ class Log_Appenders {
                 }
             })
             if (cnt === 0) throw new Error(`Must have at least one appender to run.`)
+
         } catch (e) {
             console.log(`${fname} error2: ${e.message}`)
             throw (e)
         }
     }
 }
+
 
 class Log_Zest {
     constructor(params = { main: {}, appenders: [] }) {
@@ -222,7 +289,12 @@ class Log_Zest {
         var t = this, fname = `Log_Zest.setup`
         try {
             t.appenders.set(params)
-            t.appenders.set_objects(params)
+            if ((typeof params.main.async_run_objects == undefined) != (params.main.async_run_objects == false)) {
+                t.appenders.run_objects(params)
+            } else {
+                t.appenders.run_dups = params.main.process_objects.slice()
+                t.appenders.run_async_objects(params)
+            }
             return t
         } catch (e) {
             console.log(`${fname} error2: ${e.message}`)
