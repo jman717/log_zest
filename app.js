@@ -5,6 +5,8 @@
 * @since 2026-12-08
 */
 
+//const write = require('write')
+
 class Log_Messages {
     constructor(parent) {
         var t = this, fname = `Log_Messages.constructor`
@@ -36,44 +38,55 @@ class Log_Messages {
         }
     }
 
-    log(obj = {}) {
-        var t = this, fname = `Log_Messages.log`, x_obj
+    async log(obj = {}) {
+        var t = this, fname = `Log_Messages.log`, log_set, x_obj
         try {
-            if (t.appenders_array === null)
-                t.appenders_array = t.appenders_obj.get_appenders_array()
-            t.appenders_array.forEach(function (an_appender) {
-                try {
-                    //console.log(`${fname} ${JSON.stringify(obj)}`)
-                    x_obj = t.modify_messages(obj)
-                    an_appender.handle_messages(x_obj)
-                } catch (e) {
-                    e.message = `log_zest Log_Messages log error: ${e.message}`
-                    console.log(e.message)
-                    //throw (e)
-                }
+            log_set = await new Promise((resolve, reject) => {
+                setTimeout(() => {
+                    if (t.appenders_array === null)
+                        t.appenders_array = t.appenders_obj.get_appenders_array()
+                    t.appenders_array.forEach(function (an_appender) {
+                        try {
+                            //console.log(`${fname} ${JSON.stringify(obj)}`)   jrm debug
+                            x_obj = t.modify_messages(obj)
+                            if (x_obj != null)
+                                an_appender.handle_messages(x_obj)
+                            resolve("Log Data successful!")
+                        } catch (e) {
+                            console.log(`${fname} error: ${e.message}`)
+                            reject(e.message)
+                            //throw (e)
+                        }
+                    })
+
+                }, 50)
             })
-            return t
+            console.log(log_set);
         } catch (e) {
             console.log(`${fname} error: ${e.message}`)
-            throw (e)
         }
     }
 
     modify_messages(obj = {}) {
         var t = this, fname = `Log_Messages.modify_messages`, x_obj, msg_obj
         try {
-            x_obj = obj
-            x_obj.forEach(function (msg_obj) {
+            x_obj = obj.slice()
+            x_obj.forEach((msg_obj) => {
+                console.log(`${fname} jrm debug msg(${typeof msg_obj.msg}) count (${x_obj.length})`)
+                if (typeof msg_obj.msg != `string` && x_obj.length == 1) {
+                    console.log(`${fname} jrm debug should be here`)
+                    return null
+                }
                 try {
-                    if (t.add_timestamp || t.add_fname)
-                        msg_obj.msg = `: ${msg_obj.msg}`
-                    if (t.add_timestamp) {
-                        const now = new Date();
-                        msg_obj.msg = `${now.toLocaleTimeString()} ${msg_obj.msg}`
-                    }
+                    // if (t.add_timestamp || t.add_fname)   jrm debug work here
+                    //     msg_obj.msg = `:goober doober ${msg_obj.msg}`
                     if (t.add_fname) {
                         if (typeof msg_obj.fname != 'undefined')
                             msg_obj.msg = `${msg_obj.fname} ${msg_obj.msg}`
+                    }
+                    if (t.add_timestamp) {
+                        const now = new Date();
+                        msg_obj.msg = `${now.toLocaleTimeString()} ${msg_obj.msg}`
                     }
                 } catch (e) {
                     console.log(`${fname} error: ${e.message}`)
@@ -96,11 +109,12 @@ class Log_Appenders {
             t.resolve = null
             t.reject = null
             t.promise = null
-
             t.zest = new Log_Messages(t)
             t.appenders_array = []
             t.appenders_dir = './lib/appenders/'
             t.run_dups = []
+            t.name = ``
+            t.include = []
             t.set = t.set.bind(t)
             t.get_message_obj = t.get_message_obj.bind(t)
             t.get_appenders_array = t.get_appenders_array.bind(t)
@@ -245,18 +259,27 @@ class Log_Appenders {
     }
 
     set(params = { main: {}, appenders: [] }) {
-        var t = this, z, cnt = 0, fname = `Log_Appenders.set`
+        var t = this, cnt = 0, z, fname = `Log_Appenders.set`, s = `include: `
         try {
             t.main_init(params)
-            params.appenders.forEach(function (obj) {
+            params.appenders.forEach((obj) => {
                 try {
                     var a = `${t.appenders_dir}${obj.app}.js`
+
                     z = new (require(a))
+                    z.name = obj.name
                     z.set_appenders_obj(t)
                     t.appenders_array.push(z)
                     z.ping()
                     cnt++
-                    t.zest.log([{ msg: `${a}`, type: "info", color: `bgBlue`, fname: fname }])
+                    if (typeof obj.include != `undefined` && obj.include.length > 0) {
+                        z.include = obj.include
+                        s += `${JSON.stringify(obj.include)} `
+                        console.log(`${fname} jrm debug .01`)
+                        t.zest.log([{ msg: `${a} ${obj.name} ${s}`, type: "info", color: `bgBlue`, fname: fname }])
+                        console.log(`${fname} jrm debug .02`)
+                    } else
+                        t.zest.log([{ msg: `${a} ${obj.name}`, type: "info", color: `bgBlue`, fname: fname }])
                 } catch (e) {
                     console.log(`${fname} error: ${e.message}`)
                     throw e

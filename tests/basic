@@ -55,6 +55,14 @@ var z_log = new z_log_main({
     async_run_objects: true,
     process_objects: [tst1, tst2]
   },
-  appenders: [{ app: `console` },
-  { app: 'file', name: 'zest.log' }]
+  appenders: [{ app: `console`, name: `console.log`},
+  { app: 'file', name: 'zest.log', include: [`all`]}]
 })
+
+/*
+
+appenders: [{ app: `console`, name: `console.log` },
+  { app: 'file', name: 'zest.log', include: [`all`] },
+  { app: 'file', name: 'zest.errors', include: [`error`] }
+
+  */

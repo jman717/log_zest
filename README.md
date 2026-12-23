@@ -10,7 +10,7 @@
 ---------
 This site is under construction.
 ---------
-log_zest is multiple logging strategies with accompanying appenders seasoned with example code. Straight or async processing included with options for output display.
+log_zest is multiple logging strategies with accompanying appenders seasoned with example code. Synchronous or async processing included with options for output display.
 ---------
 General Setup Tests.  
 ---------

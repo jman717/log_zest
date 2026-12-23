@@ -1,6 +1,6 @@
 {
   "name": "log_zest",
-  "version": "0.0.23",
+  "version": "0.0.24",
   "description": "Multiple logging strategies with accompanying appenders seasoned with example code.",
   "keywords": [
     "logging",
@@ -32,7 +32,8 @@
     "colorize": "^0.1.0",
     "log4js": "^6.9.1",
     "log4js-tagline": "^5.5.2",
-    "write": "^2.0.0"
+    "rtffer": "^0.0.1",
+    "streamroller": "^3.1.5"
   },
   "bundleDependencies": [],
   "deprecated": false,
