@@ -14,13 +14,13 @@ var tst1 = class test1 {
 
       t.process = t.process.bind(t)
     } catch (e) {
-      console.log(`${fname} jrm debug error`)
+      console.log(`${fname} error: ${e.message}`)
     }
   }
 
   process(callback) {
     let t = this, fname = "basic.test1.process"
-    t.zest_log([{ msg: `This object (${fname}) is id (${t.id}). Do stuff here`.bgGreen, type: "info" }])
+    t.zest_log({ msg: `This object (${fname}) is id (${t.id}). Do stuff here`, type: "info", fname: fname })
     //callback({ success: { msg: `processing all test1` } })
     setTimeout(() => {
       callback({ success: { msg: `processing all test1` } })
@@ -39,7 +39,7 @@ var tst2 = class test2 {
 
   process(callback) {
     let t = this, fname = "basic.test2.process"
-    t.zest_log([{ msg: `This object (${fname}) is id (${t.id}). Do stuff here`.bgGreen, type: "info" }])
+    t.zest_log({ msg: `This object (${fname}) is id (${t.id}). Do stuff here`, type: "info", fname: fname })
     callback({ success: { msg: `processing all test2` } })
     // setTimeout(() => {
     //   callback({ success: { msg: `processing all test2` } })
@@ -52,17 +52,16 @@ var z_log = new z_log_main({
   main: {
     include_fname: true,
     include_timestamp: true,
-    async_run_objects: true,
+    async_run_objects: false,
     process_objects: [tst1, tst2]
   },
-  appenders: [{ app: `console`, name: `console.log`},
-  { app: 'file', name: 'zest.log', include: [`all`]}]
+  appenders: [
+    { app: `console`, name: `console.log`},
+    { app: 'file', name: 'zest.log', include: [`all`] },
+    { app: 'file', name: 'zest_errors.log', include: [`error`] }
+  ]
 })
 
-/*
-
-appenders: [{ app: `console`, name: `console.log` },
-  { app: 'file', name: 'zest.log', include: [`all`] },
-  { app: 'file', name: 'zest.errors', include: [`error`] }
-
-  */
+// appenders: [{ app: `console`, name: `console.log`},
+// { app: 'file', name: 'zest.log', include: [`all`]},
+// { app: 'file', name: 'zest_errors.log', include: [`error`]}]
