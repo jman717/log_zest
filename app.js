@@ -298,6 +298,8 @@ class Log_Appenders {
 
                     z = new (require(a))
                     z.name = obj.name
+                    if (typeof z.include_types == `object`)
+                        z.include_types = obj.include_types
                     z.set_appenders_obj(t)
                     t.appenders_array.push(z)
                     z.ping()

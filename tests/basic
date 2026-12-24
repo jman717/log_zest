@@ -20,6 +20,7 @@ var tst1 = class test1 {
 
   process(callback) {
     let t = this, fname = "basic.test1.process"
+    t.zest_log({ msg: `This object (${fname}) is id (${t.id}). Some debug message goes here.`, type: "debug", fname: fname })
     t.zest_log({ msg: `This object (${fname}) is id (${t.id}). Do stuff here`, type: "info", fname: fname })
     //callback({ success: { msg: `processing all test1` } })
     setTimeout(() => {
@@ -39,8 +40,8 @@ var tst2 = class test2 {
 
   process(callback) {
     let t = this, fname = "basic.test2.process"
-    t.zest_log({ msg: `This object (${fname}) is id (${t.id}). Do stuff here`, type: "info", fname: fname })
-    callback({ success: { msg: `processing all test2` } })
+    t.zest_log({ msg: `This object (${fname}) is id (${t.id}). An error his been thrown here.`, type: "error", fname: fname })
+    callback({ error: { msg: `processing all test2` } })
     // setTimeout(() => {
     //   callback({ success: { msg: `processing all test2` } })
     //   //callback({ error: { msg: `processing all test2` } })
@@ -57,8 +58,8 @@ var z_log = new z_log_main({
   },
   appenders: [
     { app: `console`, name: `console.log`},
-    { app: 'file', name: 'zest.log', include: [`all`] },
-    { app: 'file', name: 'zest_errors.log', include: [`error`] }
+    { app: 'file', name: 'zest.log', include_types: [`all`] },
+    { app: 'file', name: 'zest_errors.log', include_types: [`error`, `debug`] }
   ]
 })
 
