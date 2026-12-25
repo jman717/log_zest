@@ -41,25 +41,26 @@ var tst2 = class test2 {
   process(callback) {
     let t = this, fname = "basic.test2.process"
     t.zest_log({ msg: `This object (${fname}) is id (${t.id}). An error his been thrown here.`, type: "error", fname: fname })
-    callback({ error: { msg: `processing all test2` } })
-    // setTimeout(() => {
-    //   callback({ success: { msg: `processing all test2` } })
-    //   //callback({ error: { msg: `processing all test2` } })
-    // }, 2000)
+    //callback({ error: { msg: `processing all test2` } })
+    setTimeout(() => {
+      callback({ success: { msg: `processing all test2` } })
+      //callback({ error: { msg: `processing all test2` } })
+    }, 2000)
   }
 }
 
 var z_log = new z_log_main({
   main: {
     include_fname: true,
-    include_timestamp: true,
-    async_run_objects: true,
+    include_timestamp: false,
+    async_run_objects: false,
     process_objects: [tst1, tst2]
   },
   appenders: [
     { app: `console`, name: `console.log`},
     { app: 'file', name: 'zest.log', include_types: [`all`] },
-    { app: 'file', name: 'zest_errors.log', include_types: [`error`, `debug`] }
+    { app: 'file', name: 'zest_errors.log', include_types: [`error`, `debug`] },
+    { app: 'file', name: 'zest_info.log', include_types: [`info`] }
   ]
 })
 
