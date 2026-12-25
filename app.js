@@ -118,6 +118,7 @@ class Log_Appenders {
             t.appenders_count = 0
             t.appenders_dir = './lib/appenders/'
             t.run_dups = []
+            t.get_once = true
             t.name = ``
             t.include = []
             t.set = t.set.bind(t)
@@ -177,7 +178,6 @@ class Log_Appenders {
             if ((typeof params.main.async_run_objects == undefined) != (params.main.async_run_objects == false)) {
                 t.run_objects(params)
             } else {
-                t.run_dups = params.main.process_objects.slice()
                 t.run_async_objects(params)
             }
             return t
@@ -192,7 +192,6 @@ class Log_Appenders {
             await new Promise((resolve, reject) => {
                 setTimeout(() => {
                     try {
-
                         if (typeof params.main.process_objects != undefined && params.main.process_objects.length > 0) {
                             try {
                                 params.main.process_objects.forEach((obj) => {
@@ -251,36 +250,56 @@ class Log_Appenders {
 
 
     async run_async_objects(params = { main: {} }) {
-        var t = this, z, cnt = 0, fname = `Log_Appenders.run_objects`, obj_run, str_obj
+        var t = this, z, cnt = 0, fname = `Log_Appenders.run_objects`, obj_run, first
         try {
-            str_obj = await new Promise((resolve, reject) => {
+            if (t.get_once) {
+                t.get_once = false
+                t.run_dups = params.main.process_objects.slice()
+            }
+
+            await new Promise((resolve, reject) => {
                 setTimeout(() => {
                     try {
-                        first = t.run_dups.shift()
-                        obj_run = new first(t)
-                        obj_run.process((props) => {
-                            try {
-                                if (typeof props.success.msg == `string`) {
-                                    t.zest.log({ msg: `success async msg`, type: "info", fname: fname })
-                                    a_resolve(`success`)
-                                }
-                            } catch (e) {
+                        if (t.run_dups.length > 0) {
+                            first = t.run_dups.shift()
+                            obj_run = new first(t)
+                            obj_run.process((props) => {
                                 try {
-                                    if (typeof props.error.msg == `string`) {
-                                        t.zest.log({ msg: `error async msg`, type: "error", fname: fname })
-                                        a_reject(`error`)
-                                    }
 
+                                    if (typeof props.success.msg == `string`) {
+                                        t.zest.log({ msg: `success msg`, type: "info", fname: fname })
+                                        resolve(`${fname} success msg`)
+                                    }
                                 } catch (e) {
-                                    t.zest.log({ msg: `no response from promise`, type: "error", fname: fname })
-                                    //throw e
+                                    try {
+                                        if (typeof props.error.msg == `string`) {
+                                            t.zest.log({ msg: `error msg`, type: "error", fname: fname })
+                                            reject(`${fname} error msg`)
+                                        }
+
+                                    } catch (e) {
+                                        t.zest.log({ msg: `no response from promise`, type: "error", fname: fname })
+                                        //throw e
+                                    }
                                 }
-                            }
-                        })
+                            })
+                        }
                     } catch (e) {
+                        e.message = `${fname} error: ${e.message}`
                         reject(e.message)
                     }
                 }, 50)
+            }).then((success) => {
+                // console.log(`${fname} jrm debug 101 success = ${success}`)
+                // //t.run_objects(params)
+                // //return `success`
+            }).catch((error) => {
+                // console.log(`${fname} jrm debug 102 error = ${error}`)
+            }).finally(() => {
+                // console.log(`${fname} end of promise ${t.appenders_count}`)
+
+                if (t.run_dups.length > 0)
+                    t.guide_promise(params)
             })
         } catch (e) {
             console.log(`${fname} error: ${e.message}`)   //keep this to console so we don't get in an endless loop
@@ -304,9 +323,9 @@ class Log_Appenders {
                     t.appenders_array.push(z)
                     z.ping()
                     cnt++
-                    if (typeof obj.include != `undefined` && obj.include.length > 0) {
-                        z.include = obj.include
-                        s += `${JSON.stringify(obj.include)} `
+                    if (typeof obj.include_types != `undefined` && obj.include_types.length > 0) {
+                        z.include_types = obj.include_types
+                        s += `${JSON.stringify(obj.include_types)} `
                         t.zest.log({ msg: `${a} ${obj.name} ${s}`, type: "info", color: `bgBlue`, fname: fname })
                     } else
                         t.zest.log({ msg: `${a} ${obj.name}`, type: "info", color: `bgBlue`, fname: fname })
