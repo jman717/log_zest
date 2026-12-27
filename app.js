@@ -198,6 +198,7 @@ class Log_Appenders {
                                     if (t.appenders_count == cnt) {
                                         t.appenders_count++
                                         obj_run = new obj(t)
+                                        resolve(`${fname} success msg go ahead and process the next proc.`)
                                         obj_run.process((props) => {
                                             try {
                                                 if (typeof props.success.msg == `string`) {
@@ -232,7 +233,7 @@ class Log_Appenders {
                     }
                 }, 50)
             }).then((success) => {
-                // console.log(`${fname} jrm debug 101 success = ${success}`)
+                //console.log(`${fname} jrm debug 101 success = ${success}`)
                 // //t.run_objects(params)
                 // //return `success`
             }).catch((error) => {

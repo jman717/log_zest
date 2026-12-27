@@ -52,8 +52,8 @@ var tst2 = class test2 {
 var z_log = new z_log_main({
   main: {
     include_fname: true,
-    include_timestamp: false,
-    async_run_objects: false,
+    include_timestamp: true,
+    async_run_objects: true,
     process_objects: [tst1, tst2]
   },
   appenders: [

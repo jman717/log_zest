@@ -10,11 +10,10 @@
 ---------
 
 log_zest is multiple logging strategies with accompanying appenders seasoned with example code. Synchronous or async processing included with options for output display, to console or multiple files depending on types.
----------
-General Setup Tests.  
 
 ---------
-All tests 
+General Setup Tests 
+---------
 
 ```
 npm run test_basic
