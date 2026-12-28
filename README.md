@@ -13,10 +13,10 @@ log_zest is multiple logging strategies with accompanying appenders seasoned wit
 
 ---------
 General Setup Tests 
-
 ---------
 
 ```
 npm run test_basic
 npm run test_xml_type
+npm run test_xml_datetime
 ```

@@ -97,7 +97,7 @@ var z_log = new z_log_main({
     process_objects: [tst1, tst2, tst3, tst4]
   },
   appenders: [
-    { app: `console`, name: `console.log`},
-    { app: 'xml', name: 'zest.xml', organize_by: 'type'}
+    { app: `console`, name: `console.log` },
+    { app: 'xml', name: 'zest_type.xml', organize_by: 'type' }
   ]
 })

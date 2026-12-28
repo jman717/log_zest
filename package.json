@@ -1,6 +1,6 @@
 {
   "name": "log_zest",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Multiple logging strategies with accompanying appenders seasoned with example code.",
   "keywords": [
     "logging",
@@ -30,7 +30,8 @@
   "scripts": {
     "start": "node app.js",
     "test_basic": "node ./tests/basic",
-    "test_xml_type": "node ./tests/xml_type"
+    "test_xml_type": "node ./tests/xml_type",
+    "test_xml_datetime": "node ./tests/xml_datetime"
   },
   "dependencies": {
     "colorize": "^0.1.0",

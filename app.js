@@ -314,7 +314,21 @@ class Log_Appenders {
         }
     }
 
-    before_exit_processing() {
+    before_exit_processing(params) {
+        var t = this, fname = `Log_Appenders.before_exit_processing`
+        t.appenders_array.forEach((obj) => {
+            try {
+                if (typeof obj.before_exit_processing == `function`) {
+                    obj.before_exit_processing()
+                    // console.log(`${fname} jrm debug before exit processing t.name(${obj.name})`)
+                    // process.exit(1)
+                }
+            } catch (e) {
+                console.log(`${fname} error: ${e.message}`)
+                throw e
+            }
+        })
+
         //this can be overwritten
     }
 
@@ -332,7 +346,6 @@ class Log_Appenders {
                         z.include_types = obj.include_types
                     if (typeof z.organize_by == `string`) {
                         z.organize_by = obj.organize_by
-                        t.before_exit_processing = z.before_exit_processing
                     }
                     z.set_appenders_obj(t)
                     t.appenders_array.push(z)
