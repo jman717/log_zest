@@ -46,7 +46,7 @@ class Log_Messages {
                 setTimeout(() => {
                     if (t.appenders_array === null)
                         t.appenders_array = t.appenders_obj.get_appenders_array()
-                    t.appenders_array.forEach(function (an_appender) {
+                    t.appenders_array.forEach((an_appender) => {
                         try {
                             if (x_obj != null)
                                 an_appender.handle_messages(x_obj)
@@ -242,6 +242,9 @@ class Log_Appenders {
                 // console.log(`${fname} end of promise ${t.appenders_count}`)
                 if (t.appenders_count < params.main.process_objects.length)
                     t.guide_promise(params)
+                else {
+                    t.before_exit_processing()   //jrm work here
+                }
             })
         } catch (e) {
             console.log(`${fname} error: ${e.message}`)   //keep this to console so we don't get in an endless loop
@@ -301,11 +304,18 @@ class Log_Appenders {
 
                 if (t.run_dups.length > 0)
                     t.guide_promise(params)
+                else {
+                    t.before_exit_processing()   //jrm work here
+                }
             })
         } catch (e) {
             console.log(`${fname} error: ${e.message}`)   //keep this to console so we don't get in an endless loop
             //throw (e)
         }
+    }
+
+    before_exit_processing() {
+        //this can be overwritten
     }
 
     set(params = { main: {}, appenders: [] }) {
@@ -320,6 +330,10 @@ class Log_Appenders {
                     z.name = obj.name
                     if (typeof z.include_types == `object`)
                         z.include_types = obj.include_types
+                    if (typeof z.organize_by == `string`) {
+                        z.organize_by = obj.organize_by
+                        t.before_exit_processing = z.before_exit_processing
+                    }
                     z.set_appenders_obj(t)
                     t.appenders_array.push(z)
                     z.ping()
