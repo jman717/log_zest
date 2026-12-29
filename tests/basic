@@ -54,10 +54,13 @@ var z_log = new z_log_main({
     include_fname: true,
     include_timestamp: true,
     async_run_objects: true,
+    in_line_date: false,
+    dateStyle: `medium`,                //"full", "long", "medium", "short"
+    timeStyle: `long`,                  //"full", "long", "medium", "short"
     process_objects: [tst1, tst2]
   },
   appenders: [
-    { app: `console`, name: `console.log`},
+    { app: `console`, name: `console.log` },
     { app: 'file', name: 'zest.log', include_types: [`all`] },
     { app: 'file', name: 'zest_errors.log', include_types: [`error`, `debug`] },
     { app: 'file', name: 'zest_info.log', include_types: [`info`] }

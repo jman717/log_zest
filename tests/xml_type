@@ -94,6 +94,9 @@ var z_log = new z_log_main({
     include_fname: true,
     include_timestamp: true,
     async_run_objects: true,
+    in_line_date: true,
+    dateStyle: `medium`,                //"full", "long", "medium", "short"
+    timeStyle: `long`,                  //"full", "long", "medium", "short"
     process_objects: [tst1, tst2, tst3, tst4]
   },
   appenders: [

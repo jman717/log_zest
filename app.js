@@ -15,6 +15,10 @@ class Log_Messages {
             t.appenders_array = null
             t.add_fname = false
             t.add_timestamp = false
+            t.in_line_date = false
+            t.do_date_once = true
+            t.dateStyle = `medium`
+            t.timeStyle = `long`
             t.async_run_objects = false
             t.log = t.log.bind(t)
             t.set_up = t.set_up.bind(t)
@@ -33,6 +37,12 @@ class Log_Messages {
                 t.add_timestamp = params.main.include_timestamp
             if (typeof params.main.async_run_objects != undefined)
                 t.async_run_objects = params.main.async_run_objects
+            if (typeof params.main.dateStyle != undefined)
+                t.dateStyle = params.main.dateStyle
+            if (typeof params.main.timeStyle != undefined)
+                t.timeStyle = params.main.timeStyle
+            if (typeof params.main.in_line_date != undefined)
+                t.in_line_date = params.main.in_line_date
         } catch (e) {
             console.log(`${fname} error: ${e.message}`)
         }
@@ -70,28 +80,34 @@ class Log_Messages {
     }
 
     modify_messages(obj = {}) {
-        var t = this, fname = `Log_Messages.modify_messages`
+        var t = this, fname = `Log_Messages.modify_messages`, date, formatted
         try {
             if (typeof obj.msg != `string`) {
                 return null
             }
             try {
+                if (t.add_fname || t.add_timestamp)
+                    obj.msg = `: ${obj.msg}`
                 if (t.add_fname) {
                     if (typeof obj.fname != 'undefined')
-                        obj.msg = `${obj.fname} ${obj.msg}`
+                        obj.msg = `[${obj.fname}] ${obj.msg}`
                 }
                 if (t.add_timestamp) {
-                    const date = new Date();
-                    const formatted = new Intl.DateTimeFormat(undefined, {
-                        dateStyle: "medium",
-                        timeStyle: "short",
-                    }).format(date)
-                    obj.msg = `${formatted} ${obj.msg}`
+                    if (t.in_line_date || t.do_date_once) {
+                        t.do_date_once = false
+                        date = new Date()
+                        formatted = new Intl.DateTimeFormat(undefined, {  //jrm debug work here
+                            dateStyle: t.dateStyle,
+                            timeStyle: t.timeStyle,
+                        }).format(date)
+                    } else {
+                        date = new Date()
+                        formatted = new Intl.DateTimeFormat(undefined, {  //jrm debug work here
+                            timeStyle: t.timeStyle,
+                        }).format(date)
+                    }
 
-                    // const formatted = new Intl.DateTimeFormat(undefined, {
-                    //     dateStyle: "medium",
-                    //     timeStyle: "short",
-                    // }).format(date);
+                    obj.msg = `[${formatted}] ${obj.msg}`
                 }
             } catch (e) {
                 console.log(`${fname} error: ${e.message}`)

@@ -30,6 +30,7 @@
   "scripts": {
     "start": "node app.js",
     "test_basic": "node ./tests/basic",
+    "test_date_time": "node ./tests/date_time",
     "test_xml_type": "node ./tests/xml_type",
     "test_xml_datetime": "node ./tests/xml_datetime"
   },
