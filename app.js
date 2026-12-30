@@ -80,34 +80,40 @@ class Log_Messages {
     }
 
     modify_messages(obj = {}) {
-        var t = this, fname = `Log_Messages.modify_messages`, date, formatted
+        var t = this, fname = `Log_Messages.modify_messages`, date, formatted, put_colon = true
         try {
             if (typeof obj.msg != `string`) {
                 return null
             }
             try {
-                if (t.add_fname || t.add_timestamp)
-                    obj.msg = `: ${obj.msg}`
-                if (t.add_fname) {
-                    if (typeof obj.fname != 'undefined')
-                        obj.msg = `[${obj.fname}] ${obj.msg}`
-                }
-                if (t.add_timestamp) {
-                    if (t.in_line_date || t.do_date_once) {
-                        t.do_date_once = false
-                        date = new Date()
-                        formatted = new Intl.DateTimeFormat(undefined, {  //jrm debug work here
-                            dateStyle: t.dateStyle,
-                            timeStyle: t.timeStyle,
-                        }).format(date)
-                    } else {
-                        date = new Date()
-                        formatted = new Intl.DateTimeFormat(undefined, {  //jrm debug work here
-                            timeStyle: t.timeStyle,
-                        }).format(date)
-                    }
+                //obj.msg = `[${obj.type}] : ${obj.msg}`
+                //obj.msg = `[${obj.type}] ${obj.msg}`
+                if (t.add_fname || t.add_timestamp) {
+                    if (t.add_fname) {
+                        if (typeof obj.fname != 'undefined')
+                            obj.msg = `[${obj.type}] [${obj.fname}] : ${obj.msg}`
+                    } else
+                        obj.msg = `[${obj.type}] : ${obj.msg}`
+                    if (t.add_timestamp) {
+                        if (t.in_line_date || t.do_date_once) {
+                            t.do_date_once = false
+                            date = new Date()
+                            formatted = new Intl.DateTimeFormat(undefined, {
+                                dateStyle: t.dateStyle,
+                                timeStyle: t.timeStyle,
+                            }).format(date)
+                        } else {
+                            date = new Date()
+                            formatted = new Intl.DateTimeFormat(undefined, {
+                                timeStyle: t.timeStyle,
+                            }).format(date)
+                        }
 
-                    obj.msg = `[${formatted}] ${obj.msg}`
+                        obj.msg = `[${formatted}] ${obj.msg}`
+                    }
+                    //obj.msg = `[${obj.type}] : ${obj.msg}`
+                } else {
+                    obj.msg = `[${obj.type}] : ${obj.msg}`
                 }
             } catch (e) {
                 console.log(`${fname} error: ${e.message}`)
@@ -218,14 +224,14 @@ class Log_Appenders {
                                         obj_run.process((props) => {
                                             try {
                                                 if (typeof props.success.msg == `string`) {
-                                                    t.zest.log({ msg: `success msg`, type: "info", fname: fname })
-                                                    resolve(`${fname} success msg`)
+                                                    t.zest.log({ msg: `promise success`, type: "info", fname: fname })
+                                                    resolve(`${fname} promise success`)
                                                 }
                                             } catch (e) {
                                                 try {
                                                     if (typeof props.error.msg == `string`) {
-                                                        t.zest.log({ msg: `error msg`, type: "error", fname: fname })
-                                                        reject(`${fname} error msg`)
+                                                        t.zest.log({ msg: `promise reject`, type: "error", fname: fname })
+                                                        reject(`${fname} promise reject`)
                                                     }
 
                                                 } catch (e) {
@@ -259,7 +265,9 @@ class Log_Appenders {
                 if (t.appenders_count < params.main.process_objects.length)
                     t.guide_promise(params)
                 else {
-                    t.before_exit_processing()   //jrm work here
+                    setTimeout(() => {       // give it a couple of seconds for all the messages to clear
+                        t.before_exit_processing()
+                    }, 5000)
                 }
             })
         } catch (e) {
@@ -270,7 +278,7 @@ class Log_Appenders {
 
 
     async run_async_objects(params = { main: {} }) {
-        var t = this, z, cnt = 0, fname = `Log_Appenders.run_objects`, obj_run, first
+        var t = this, z, cnt = 0, fname = `Log_Appenders.run_async_objects`, obj_run, first
         try {
             if (t.get_once) {
                 t.get_once = false
@@ -287,14 +295,14 @@ class Log_Appenders {
                                 try {
 
                                     if (typeof props.success.msg == `string`) {
-                                        t.zest.log({ msg: `success msg`, type: "info", fname: fname })
-                                        resolve(`${fname} success msg`)
+                                        t.zest.log({ msg: `promise success`, type: "info", fname: fname })
+                                        resolve(`${fname} promise success`)
                                     }
                                 } catch (e) {
                                     try {
                                         if (typeof props.error.msg == `string`) {
-                                            t.zest.log({ msg: `error msg`, type: "error", fname: fname })
-                                            reject(`${fname} error msg`)
+                                            t.zest.log({ msg: `promise reject`, type: "error", fname: fname })
+                                            reject(`${fname} promise reject`)
                                         }
 
                                     } catch (e) {
@@ -321,7 +329,9 @@ class Log_Appenders {
                 if (t.run_dups.length > 0)
                     t.guide_promise(params)
                 else {
-                    t.before_exit_processing()   //jrm work here
+                    setTimeout(() => {       // give it a couple of seconds for all the messages to clear
+                        t.before_exit_processing()
+                    }, 5000)
                 }
             })
         } catch (e) {
@@ -334,11 +344,8 @@ class Log_Appenders {
         var t = this, fname = `Log_Appenders.before_exit_processing`
         t.appenders_array.forEach((obj) => {
             try {
-                if (typeof obj.before_exit_processing == `function`) {
+                if (typeof obj.before_exit_processing == `function`)
                     obj.before_exit_processing()
-                    // console.log(`${fname} jrm debug before exit processing t.name(${obj.name})`)
-                    // process.exit(1)
-                }
             } catch (e) {
                 console.log(`${fname} error: ${e.message}`)
                 throw e

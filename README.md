@@ -16,8 +16,11 @@ General Setup Tests
 ---------
 
 ```
+npm install
+
 npm run test_basic
 npm run test_date_time
+npm run test_process_log
 npm run test_xml_type
 npm run test_xml_datetime
 ```

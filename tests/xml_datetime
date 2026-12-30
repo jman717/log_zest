@@ -3,7 +3,7 @@
 * @since 2026-12-08
 */
 
-var z_log_main = require("../app.js")
+var z_log_main = require("../app.js")   // for downloaded destinations this require would be replaced with = require("log_zest")
 
 var tst1 = class test1 {
   constructor(props = {}) {
