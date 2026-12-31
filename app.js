@@ -56,7 +56,7 @@ class Log_Messages {
                 setTimeout(() => {
                     if (t.appenders_array === null)
                         t.appenders_array = t.appenders_obj.get_appenders_array()
-                    t.appenders_array.forEach((an_appender) => {
+                    t.appenders_array.slice().reverse().forEach((an_appender) => {
                         try {
                             if (x_obj != null)
                                 an_appender.handle_messages(x_obj)
@@ -267,7 +267,7 @@ class Log_Appenders {
                 else {
                     setTimeout(() => {       // give it a couple of seconds for all the messages to clear
                         t.before_exit_processing()
-                    }, 5000)
+                    }, 2000)
                 }
             })
         } catch (e) {
@@ -331,7 +331,7 @@ class Log_Appenders {
                 else {
                     setTimeout(() => {       // give it a couple of seconds for all the messages to clear
                         t.before_exit_processing()
-                    }, 5000)
+                    }, 2000)
                 }
             })
         } catch (e) {
