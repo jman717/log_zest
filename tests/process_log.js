@@ -73,6 +73,6 @@ var z_log = new z_log_main({
   appenders: [
     { app: `console`, name: `console.log` },
     { app: 'file', name: 'zest.log', include_types: [`all`] },
-    { app: 'xml', name: 'zest_type.xml', organize_by: 'type' }
+    { app: 'xml', name: 'zest_type.xml', organize_by: 'type', format: true}
   ]
 })

@@ -23,7 +23,7 @@
     "type": "git",
     "url": "git+https://github.com/jman717/log_zest.git"
   },
-  "license": "ISC",
+  "license": "MIT",
   "author": "Jim Manton",
   "type": "commonjs",
   "main": "app.js",
@@ -36,7 +36,6 @@
     "test_xml_datetime": "node ./tests/xml_datetime"
   },
   "dependencies": {
-    "colorize": "^0.1.0",
     "fast-xml-parser": "^5.12.2",
     "rtffer": "^0.0.1",
     "streamroller": "^3.1.5"

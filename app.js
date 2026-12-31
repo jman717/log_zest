@@ -365,11 +365,13 @@ class Log_Appenders {
 
                     z = new (require(a))
                     z.name = obj.name
-                    if (typeof z.include_types == `object`)
+                    if (typeof obj.include_types == `object`)
                         z.include_types = obj.include_types
-                    if (typeof z.organize_by == `string`) {
+                    if (typeof obj.organize_by == `string`) 
                         z.organize_by = obj.organize_by
-                    }
+                    if (typeof obj.format == `boolean`) 
+                        z.format = obj.format
+                    
                     z.set_appenders_obj(t)
                     t.appenders_array.push(z)
                     z.ping()

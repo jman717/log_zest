@@ -102,6 +102,6 @@ var z_log = new z_log_main({
   appenders: [
     { app: `console`, name: `console.log`},
     { app: 'file', name: 'zest.log', include_types: [`all`] },
-    { app: 'xml', name: 'zest_datetime.xml', organize_by: 'datetime'}
+    { app: 'xml', name: 'zest_datetime.xml', organize_by: 'datetime', format: true}
   ]
 })

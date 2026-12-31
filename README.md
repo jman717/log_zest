@@ -3,6 +3,9 @@
 [![CodeQL](https://github.com/jman717/log_zest/actions/workflows/actions.yml/badge.svg)](https://github.com/jman717/log_zest/actions/workflows/actions.yml)
 [![Node.js CI](https://github.com/jman717/log_zest/actions/workflows/node.js.yml/badge.svg)](https://github.com/jman717/log_zest/actions/workflows/node.js.yml)
 
+fedcba<img alt="NPM Version" src="https://img.shields.io/npm/v/log_zest/color:violet">
+https://img.shields.io/npm/v/log_zest/style=flat
+
 
 
 [![NPM](https://nodei.co/npm/log_zest.png?downloads=true&downloadRank=true&stars=true)](https://nodei.co/npm/log_zest/)
